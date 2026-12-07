@@ -48,6 +48,10 @@
   tbody td{padding:11px 14px;border-bottom:1px solid #f1f2f4;vertical-align:top}
   tbody tr:hover{background:#fafbff}
   td.num{text-align:center;font-weight:700;color:var(--brand)}
+  td.kk{color:#b45309}
+  td.kk .dash,td.num .dash{color:#cbd5e1;font-weight:500}
+  .legend{font-size:12px;color:var(--muted);margin:4px 2px 0;line-height:1.5}
+  .legend b{color:#b45309}
   .tag{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
   .pager{display:flex;gap:6px;align-items:center;justify-content:center;padding:16px;flex-wrap:wrap}
   .pager button{min-width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-weight:600}
@@ -91,7 +95,7 @@
 <header class="hero">
   <div class="wrap">
     <h1>Cari Formasi CASN</h1>
-    <p>Pencarian cepat formasi CPNS/CASN dari Kemenkes & SSCASN BKN. Filter per kolom (kualifikasi pendidikan, satuan kerja) dan urutkan semua kolom.</p>
+    <p>Pencarian cepat formasi CPNS/CASN dari Kemenkes & SSCASN BKN. Filter per kolom, urutkan semua kolom, plus acuan <b>Keketatan CPNS 2024</b> (peserta ÷ kuota) dari PDF resmi BKN.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -118,6 +122,7 @@
     <div class="count" id="count">Memuat…</div>
     <button class="btn" id="reset">Reset filter</button>
   </div>
+  <div class="legend" id="legend"></div>
 
   <div class="tablecard">
     <div class="scroll">
@@ -125,7 +130,7 @@
         <thead>
           <tr id="head"></tr>
         </thead>
-        <tbody id="body"><tr><td colspan="6"><div class="loading">Memuat data formasi…</div></td></tr></tbody>
+        <tbody id="body"><tr><td colspan="11"><div class="loading">Memuat data formasi…</div></td></tr></tbody>
       </table>
     </div>
     <div class="pager" id="pager"></div>
@@ -143,6 +148,9 @@ const COLS = [
   {key:"unit_kerja", label:"Satuan Kerja"},
   {key:"lokasi", label:"Lokasi"},
   {key:"gaji", label:"Gaji", money:true},
+  {key:"rasio_keketatan", label:"Keketatan 2024", ratio:true, title:"Acuan CPNS 2024 (format BKN): peserta integrasi SKD+SKB ÷ kuota. Makin besar = makin ketat. Perkiraan per jabatan, bukan jaminan 2026."},
+  {key:"kuota_2024", label:"Kuota 2024", num:true, title:"Jumlah formasi (kuota) jabatan ini saat CPNS 2024"},
+  {key:"lulus_skb_2024", label:"Lulus 2024", num:true, title:"Jumlah lulus akhir SKB jabatan ini saat CPNS 2024"},
 ];
 const PAGE = 100;
 let DATA=[], view=[], page=1, sortKey=null, sortDir=1;
@@ -152,10 +160,11 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const debounce=(fn,ms=180)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
 const numv=v=>{const n=parseInt(String(v).replace(/[^\d]/g,""),10);return isNaN(n)?0:n};
+const floatv=v=>{if(v===""||v==null)return -1;const n=parseFloat(v);return isNaN(n)?-1:n};
 const gajiNum=s=>{const m=String(s).match(/\d[\d.]*/g);return m?Math.max(...m.map(x=>parseInt(x.replace(/\./g,""),10)||0)):-1;};
 
 function buildHead(){
-  $("#head").innerHTML = COLS.map(c=>`<th data-k="${c.key}">${c.label} <span class="arrow" data-a="${c.key}"></span></th>`).join("");
+  $("#head").innerHTML = COLS.map(c=>`<th data-k="${c.key}"${c.title?` title="${c.title}"`:""}>${c.label} <span class="arrow" data-a="${c.key}"></span></th>`).join("");
   document.querySelectorAll("thead th").forEach(th=>th.onclick=()=>{
     const k=th.dataset.k;
     if(sortKey===k) sortDir*=-1; else {sortKey=k;sortDir=1;}
@@ -181,6 +190,7 @@ function apply(){
     view.sort((a,b)=>{
       let x=a[sortKey]||"",y=b[sortKey]||"";
       if(col.money){ return (gajiNum(x)-gajiNum(y))*sortDir; }
+      if(col.ratio){ return (floatv(a[sortKey])-floatv(b[sortKey]))*sortDir; }
       if(col.num){ return (numv(x)-numv(y))*sortDir; }
       return String(x).localeCompare(String(y),"id")*sortDir;
     });
@@ -196,7 +206,8 @@ function render(){
   $("#body").innerHTML = slice.map(r=>`<tr>`+COLS.map(c=>{
     const v=esc(r[c.key]);
     if(c.tag) return `<td data-label="${c.label}"><span class="tag">${v||'-'}</span></td>`;
-    if(c.num) return `<td class="num" data-label="${c.label}">${v}</td>`;
+    if(c.ratio) return `<td class="num kk" data-label="${c.label}">${v===""?'<span class="dash">—</span>':v+'×'}</td>`;
+    if(c.num) return `<td class="num" data-label="${c.label}">${v===""?'<span class="dash">—</span>':v}</td>`;
     return `<td data-label="${c.label}">${v}</td>`;
   }).join("")+`</tr>`).join("");
   renderPager(pages);
@@ -238,10 +249,13 @@ async function load(){
   try{
     const m = await (await fetch("./data/meta.json")).json();
     const src=Object.entries(m.per_source||{}).filter(([k,v])=>v>0).map(([k,v])=>`${k.replace('.json','')}: ${v.toLocaleString("id")}`).join(" · ");
+    const kk=m.keketatan_2024_rows||0;
     $("#stats").innerHTML=`<span class="chip"><b>${(m.total||d.length).toLocaleString("id")}</b> formasi</span>`+
       (src?`<span class="chip">${src}</span>`:"")+
+      (kk?`<span class="chip">⚖ <b>${kk.toLocaleString("id")}</b> ada acuan Keketatan 2024</span>`:"")+
       (m.updated_wib?`<span class="chip">Update: ${m.updated_wib.replace('T',' ').slice(0,16)} WIB</span>`:"");
-    $("#foot").innerHTML=`Data: Kemenkes & SSCASN BKN · situs static, pencarian 100% di browser · diperbarui ${(m.updated_wib||"").slice(0,10)}`;
+    if(kk) $("#legend").innerHTML=`<b>Keketatan 2024</b> = peserta integrasi SKD+SKB ÷ kuota saat CPNS 2024 (sumber: PDF resmi BKN per instansi). Acuan/perkiraan seberapa ketat jabatan serupa di 2024, dicocokkan per instansi + jabatan — bukan jaminan kondisi 2026. Sel "—" = belum ada data 2024 untuk jabatan itu.`;
+    $("#foot").innerHTML=`Data: Kemenkes & SSCASN BKN · acuan Keketatan dari PDF integrasi CPNS 2024 BKN · situs static, pencarian 100% di browser · diperbarui ${(m.updated_wib||"").slice(0,10)}`;
   }catch(e){}
   apply();
 }

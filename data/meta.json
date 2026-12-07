@@ -1,5 +1,5 @@
 {
-  "updated_wib": "2026-12-07T10:07:19+07:00",
+  "updated_wib": "2026-12-07T14:38:34+07:00",
   "total": 23441,
   "per_source": {
     "sscasn.json": 23441
@@ -11,6 +11,10 @@
     "jumlah_formasi",
     "unit_kerja",
     "lokasi",
-    "jenis_pengadaan"
-  ]
+    "jenis_pengadaan",
+    "rasio_keketatan",
+    "kuota_2024",
+    "lulus_skb_2024"
+  ],
+  "keketatan_2024_rows": 20
 }
