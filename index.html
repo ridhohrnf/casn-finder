@@ -136,7 +136,7 @@ const COLS = [
   {key:"jumlah_formasi", label:"Jumlah", num:true},
   {key:"unit_kerja", label:"Satuan Kerja"},
   {key:"lokasi", label:"Lokasi"},
-  {key:"gaji", label:"Gaji"},
+  {key:"gaji", label:"Gaji", money:true},
 ];
 const PAGE = 100;
 let DATA=[], view=[], page=1, sortKey=null, sortDir=1;
@@ -146,6 +146,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const debounce=(fn,ms=180)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
 const numv=v=>{const n=parseInt(String(v).replace(/[^\d]/g,""),10);return isNaN(n)?0:n};
+const gajiNum=s=>{const m=String(s).match(/\d[\d.]*/g);return m?Math.max(...m.map(x=>parseInt(x.replace(/\./g,""),10)||0)):-1;};
 
 function buildHead(){
   $("#head").innerHTML = COLS.map(c=>`<th data-k="${c.key}">${c.label} <span class="arrow" data-a="${c.key}"></span></th>`).join("");
@@ -166,8 +167,13 @@ function apply(){
     return true;
   });
   if(sortKey){
-    const num=COLS.find(c=>c.key===sortKey)?.num;
-    view.sort((a,b)=>{ let x=a[sortKey]||"",y=b[sortKey]||""; if(num){x=numv(x);y=numv(y);return (x-y)*sortDir;} return String(x).localeCompare(String(y),"id")*sortDir; });
+    const col=COLS.find(c=>c.key===sortKey)||{};
+    view.sort((a,b)=>{
+      let x=a[sortKey]||"",y=b[sortKey]||"";
+      if(col.money){ return (gajiNum(x)-gajiNum(y))*sortDir; }
+      if(col.num){ return (numv(x)-numv(y))*sortDir; }
+      return String(x).localeCompare(String(y),"id")*sortDir;
+    });
   }
   page=1; applyArrows(); render();
 }
