@@ -75,6 +75,7 @@
     </div>
     <div class="filters">
       <div><label>Instansi</label><input data-col="instansi" placeholder="mis. Kesehatan" /></div>
+      <div><label>Jenis</label><input data-col="jenis_pengadaan" placeholder="CPNS / PPPK" /></div>
       <div><label>Jabatan</label><input data-col="jabatan" placeholder="mis. dokter gigi" /></div>
       <div><label>Kualifikasi Pendidikan</label><input data-col="kualifikasi_pendidikan" placeholder="mis. profesi dokter gigi" /></div>
       <div><label>Satuan Kerja</label><input data-col="unit_kerja" placeholder="mis. puskesmas" /></div>
@@ -103,12 +104,14 @@
 
 <script>
 const COLS = [
-  {key:"instansi", label:"Instansi"},
+  {key:"instansi", label:"Instansi", tag:true},
+  {key:"jenis_pengadaan", label:"Jenis"},
   {key:"jabatan", label:"Jabatan"},
   {key:"kualifikasi_pendidikan", label:"Kualifikasi Pendidikan"},
   {key:"jumlah_formasi", label:"Jumlah", num:true},
   {key:"unit_kerja", label:"Satuan Kerja"},
   {key:"lokasi", label:"Lokasi"},
+  {key:"gaji", label:"Gaji"},
 ];
 const PAGE = 100;
 let DATA=[], view=[], page=1, sortKey=null, sortDir=1;
@@ -148,15 +151,13 @@ function render(){
   if(page>pages)page=pages;
   const start=(page-1)*PAGE, slice=view.slice(start,start+PAGE);
   $("#count").innerHTML = `<b>${total.toLocaleString("id")}</b> formasi ditemukan`+(total?` — menampilkan ${start+1}–${Math.min(start+PAGE,total)}`:"");
-  if(!total){ $("#body").innerHTML=`<tr><td colspan="6"><div class="empty">Tidak ada formasi yang cocok. Coba longgarkan filter.</div></td></tr>`; $("#pager").innerHTML=""; return; }
-  $("#body").innerHTML = slice.map(r=>`<tr>
-    <td><span class="tag">${esc(r.instansi)}</span></td>
-    <td>${esc(r.jabatan)}</td>
-    <td>${esc(r.kualifikasi_pendidikan)}</td>
-    <td class="num">${esc(r.jumlah_formasi)}</td>
-    <td>${esc(r.unit_kerja)}</td>
-    <td>${esc(r.lokasi)}</td>
-  </tr>`).join("");
+  if(!total){ $("#body").innerHTML=`<tr><td colspan="${COLS.length}"><div class="empty">Tidak ada formasi yang cocok. Coba longgarkan filter.</div></td></tr>`; $("#pager").innerHTML=""; return; }
+  $("#body").innerHTML = slice.map(r=>`<tr>`+COLS.map(c=>{
+    const v=esc(r[c.key]);
+    if(c.tag) return `<td><span class="tag">${v||'-'}</span></td>`;
+    if(c.num) return `<td class="num">${v}</td>`;
+    return `<td>${v}</td>`;
+  }).join("")+`</tr>`).join("");
   renderPager(pages);
 }
 function renderPager(pages){
@@ -176,17 +177,33 @@ document.querySelectorAll(".filters input").forEach(inp=>inp.addEventListener("i
 $("#reset").onclick=()=>{$("#q").value="";document.querySelectorAll(".filters input").forEach(i=>i.value="");for(const k in colFilters)delete colFilters[k];sortKey=null;sortDir=1;apply();};
 
 buildHead();
-fetch("./data/formasi.json").then(r=>r.json()).then(d=>{
+async function load(){
+  let d;
+  try{
+    const res = await fetch("./data/formasi.json.gz");
+    if(!res.ok) throw new Error("gz "+res.status);
+    if(typeof DecompressionStream!=="undefined" && res.body){
+      const stream = res.body.pipeThrough(new DecompressionStream("gzip"));
+      d = JSON.parse(await new Response(stream).text());
+    } else {
+      d = await (await fetch("./data/formasi.json")).json();
+    }
+  }catch(e){
+    $("#body").innerHTML=`<tr><td colspan="${COLS.length}"><div class="empty">Gagal memuat data: ${esc(e.message)}</div></td></tr>`;
+    return;
+  }
   DATA=d; view=d;
-  fetch("./data/meta.json").then(r=>r.json()).then(m=>{
+  try{
+    const m = await (await fetch("./data/meta.json")).json();
     const src=Object.entries(m.per_source||{}).filter(([k,v])=>v>0).map(([k,v])=>`${k.replace('.json','')}: ${v.toLocaleString("id")}`).join(" · ");
     $("#stats").innerHTML=`<span class="chip"><b>${(m.total||d.length).toLocaleString("id")}</b> formasi</span>`+
       (src?`<span class="chip">${src}</span>`:"")+
       (m.updated_wib?`<span class="chip">Update: ${m.updated_wib.replace('T',' ').slice(0,16)} WIB</span>`:"");
     $("#foot").innerHTML=`Data: Kemenkes & SSCASN BKN · situs static, pencarian 100% di browser · diperbarui ${(m.updated_wib||"").slice(0,10)}`;
-  }).catch(()=>{});
+  }catch(e){}
   apply();
-}).catch(e=>{ $("#body").innerHTML=`<tr><td colspan="6"><div class="empty">Gagal memuat data: ${esc(e.message)}</div></td></tr>`; });
+}
+load();
 </script>
 </body>
 </html>
