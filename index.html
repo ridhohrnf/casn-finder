@@ -197,7 +197,7 @@ function render(){
     const v=esc(r[c.key]);
     if(c.tag) return `<td data-label="${c.label}"><span class="tag">${v||'-'}</span></td>`;
     if(c.num) return `<td class="num" data-label="${c.label}">${v}</td>`;
-    return `<td data-label="${c.label}">${v||'<span style=color:#c3c7cf>-</span>'}</td>`;
+    return `<td data-label="${c.label}">${v}</td>`;
   }).join("")+`</tr>`).join("");
   renderPager(pages);
 }
