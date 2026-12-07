@@ -56,7 +56,31 @@
   .empty{padding:48px;text-align:center;color:var(--muted)}
   .loading{padding:48px;text-align:center;color:var(--muted)}
   footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 0}
-  @media(max-width:640px){header.hero h1{font-size:21px}}
+  .filtertoggle{display:none}
+  @media(max-width:680px){
+    .wrap{padding:0 14px}
+    header.hero{padding:22px 0 16px}
+    header.hero h1{font-size:21px}
+    header.hero p{font-size:13px}
+    .searchbar input{font-size:16px}           /* >=16px cegah auto-zoom iOS */
+    .filtertoggle{display:inline-flex;align-items:center;gap:6px;margin-top:10px}
+    .filters{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+    .filters.open{display:grid}
+    .filters input{font-size:16px}
+    .meta-row{margin:10px 2px}
+    /* tabel -> kartu per baris */
+    .tablecard{border-radius:12px}
+    .scroll{overflow-x:visible}
+    table{min-width:0;width:100%;display:block}
+    thead{display:none}
+    tbody{display:block}
+    tbody tr{display:block;padding:10px 2px;border-bottom:10px solid #eef0f4}
+    tbody tr:hover{background:transparent}
+    tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border:0;padding:5px 14px;text-align:right}
+    tbody td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.03em;text-align:left;flex:0 0 40%}
+    td.num{color:var(--brand);justify-content:space-between}
+    .pager button{min-width:38px;height:38px}
+  }
 </style>
 </head>
 <body>
@@ -73,7 +97,8 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
       <input id="q" type="search" placeholder="Cari apa saja (jabatan, pendidikan, satuan kerja, lokasi)..." autocomplete="off" />
     </div>
-    <div class="filters">
+    <button class="btn filtertoggle" id="ftoggle" type="button">⚙ Filter per kolom</button>
+    <div class="filters" id="filters">
       <div><label>Instansi</label><input data-col="instansi" placeholder="mis. Kesehatan" /></div>
       <div><label>Jenis</label><input data-col="jenis_pengadaan" placeholder="CPNS / PPPK" /></div>
       <div><label>Jabatan</label><input data-col="jabatan" placeholder="mis. dokter gigi" /></div>
@@ -154,9 +179,9 @@ function render(){
   if(!total){ $("#body").innerHTML=`<tr><td colspan="${COLS.length}"><div class="empty">Tidak ada formasi yang cocok. Coba longgarkan filter.</div></td></tr>`; $("#pager").innerHTML=""; return; }
   $("#body").innerHTML = slice.map(r=>`<tr>`+COLS.map(c=>{
     const v=esc(r[c.key]);
-    if(c.tag) return `<td><span class="tag">${v||'-'}</span></td>`;
-    if(c.num) return `<td class="num">${v}</td>`;
-    return `<td>${v}</td>`;
+    if(c.tag) return `<td data-label="${c.label}"><span class="tag">${v||'-'}</span></td>`;
+    if(c.num) return `<td class="num" data-label="${c.label}">${v}</td>`;
+    return `<td data-label="${c.label}">${v||'<span style=color:#c3c7cf>-</span>'}</td>`;
   }).join("")+`</tr>`).join("");
   renderPager(pages);
 }
@@ -175,6 +200,7 @@ function renderPager(pages){
 $("#q").addEventListener("input",debounce(apply));
 document.querySelectorAll(".filters input").forEach(inp=>inp.addEventListener("input",debounce(()=>{colFilters[inp.dataset.col]=inp.value.trim().toLowerCase();apply();})));
 $("#reset").onclick=()=>{$("#q").value="";document.querySelectorAll(".filters input").forEach(i=>i.value="");for(const k in colFilters)delete colFilters[k];sortKey=null;sortDir=1;apply();};
+$("#ftoggle").onclick=()=>{const f=$("#filters");f.classList.toggle("open");$("#ftoggle").textContent=f.classList.contains("open")?"⚙ Sembunyikan filter":"⚙ Filter per kolom";};
 
 buildHead();
 async function load(){
