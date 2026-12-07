@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cari Formasi CASN — Kemkes & SSCASN</title>
+<meta name="description" content="Pencarian cepat formasi CPNS/CASN: filter per kolom (kualifikasi pendidikan, satuan kerja) dan sortir semua kolom." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+    --brand:#4338ca; --brand-2:#6366f1; --brand-soft:#eef2ff; --accent:#0ea5e9;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+  a{color:var(--brand)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+  header.hero{background:linear-gradient(135deg,#4338ca,#6366f1 55%,#0ea5e9);color:#fff;padding:34px 0 22px}
+  header.hero h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+  header.hero p{margin:6px 0 0;opacity:.92;font-size:14px;max-width:720px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .chip{background:rgba(255,255,255,.16);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px;font-weight:600;font-size:13px}
+  .chip b{font-weight:800}
+  main{padding:20px 0 60px}
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;margin-bottom:4px}
+  .searchbar{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+  .searchbar input{border:0;outline:0;font-size:15px;width:100%;background:transparent;color:var(--ink)}
+  .searchbar svg{flex:none;color:var(--muted)}
+  .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+  .filters label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:0 0 3px 2px;text-transform:uppercase;letter-spacing:.04em}
+  .filters input{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:var(--card);outline:0}
+  .filters input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
+  .meta-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 2px}
+  .count{font-size:13px;color:var(--muted)}
+  .count b{color:var(--ink);font-weight:700}
+  .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:13px}
+  .btn:hover{background:var(--brand-soft);border-color:var(--brand-2)}
+  .tablecard{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:900px}
+  thead th{position:sticky;top:0;background:#f9fafb;text-align:left;font-size:12px;font-weight:700;color:#374151;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+  thead th:hover{background:var(--brand-soft)}
+  thead th .arrow{color:var(--brand-2);font-size:11px}
+  tbody td{padding:11px 14px;border-bottom:1px solid #f1f2f4;vertical-align:top}
+  tbody tr:hover{background:#fafbff}
+  td.num{text-align:center;font-weight:700;color:var(--brand)}
+  .tag{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+  .pager{display:flex;gap:6px;align-items:center;justify-content:center;padding:16px;flex-wrap:wrap}
+  .pager button{min-width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-weight:600}
+  .pager button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .pager button:disabled{opacity:.4;cursor:default}
+  .empty{padding:48px;text-align:center;color:var(--muted)}
+  .loading{padding:48px;text-align:center;color:var(--muted)}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 0}
+  @media(max-width:640px){header.hero h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Cari Formasi CASN</h1>
+    <p>Pencarian cepat formasi CPNS/CASN dari Kemenkes & SSCASN BKN. Filter per kolom (kualifikasi pendidikan, satuan kerja) dan urutkan semua kolom.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <div class="searchbar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Cari apa saja (jabatan, pendidikan, satuan kerja, lokasi)..." autocomplete="off" />
+    </div>
+    <div class="filters">
+      <div><label>Instansi</label><input data-col="instansi" placeholder="mis. Kesehatan" /></div>
+      <div><label>Jabatan</label><input data-col="jabatan" placeholder="mis. dokter gigi" /></div>
+      <div><label>Kualifikasi Pendidikan</label><input data-col="kualifikasi_pendidikan" placeholder="mis. profesi dokter gigi" /></div>
+      <div><label>Satuan Kerja</label><input data-col="unit_kerja" placeholder="mis. puskesmas" /></div>
+      <div><label>Lokasi</label><input data-col="lokasi" placeholder="mis. kab. sukabumi" /></div>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="count" id="count">Memuat…</div>
+    <button class="btn" id="reset">Reset filter</button>
+  </div>
+
+  <div class="tablecard">
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr id="head"></tr>
+        </thead>
+        <tbody id="body"><tr><td colspan="6"><div class="loading">Memuat data formasi…</div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="pager" id="pager"></div>
+  </div>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+const COLS = [
+  {key:"instansi", label:"Instansi"},
+  {key:"jabatan", label:"Jabatan"},
+  {key:"kualifikasi_pendidikan", label:"Kualifikasi Pendidikan"},
+  {key:"jumlah_formasi", label:"Jumlah", num:true},
+  {key:"unit_kerja", label:"Satuan Kerja"},
+  {key:"lokasi", label:"Lokasi"},
+];
+const PAGE = 100;
+let DATA=[], view=[], page=1, sortKey=null, sortDir=1;
+const colFilters={};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const debounce=(fn,ms=180)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
+const numv=v=>{const n=parseInt(String(v).replace(/[^\d]/g,""),10);return isNaN(n)?0:n};
+
+function buildHead(){
+  $("#head").innerHTML = COLS.map(c=>`<th data-k="${c.key}">${c.label} <span class="arrow" data-a="${c.key}"></span></th>`).join("");
+  document.querySelectorAll("thead th").forEach(th=>th.onclick=()=>{
+    const k=th.dataset.k;
+    if(sortKey===k) sortDir*=-1; else {sortKey=k;sortDir=1;}
+    apply();
+  });
+}
+function applyArrows(){
+  document.querySelectorAll(".arrow").forEach(a=>a.textContent = a.dataset.a===sortKey ? (sortDir>0?"▲":"▼") : "");
+}
+function apply(){
+  const q=$("#q").value.trim().toLowerCase();
+  view=DATA.filter(r=>{
+    if(q){ let hay=(r.jabatan+" "+r.kualifikasi_pendidikan+" "+r.unit_kerja+" "+r.lokasi+" "+r.instansi).toLowerCase(); if(!hay.includes(q)) return false; }
+    for(const k in colFilters){ const f=colFilters[k]; if(f && !String(r[k]||"").toLowerCase().includes(f)) return false; }
+    return true;
+  });
+  if(sortKey){
+    const num=COLS.find(c=>c.key===sortKey)?.num;
+    view.sort((a,b)=>{ let x=a[sortKey]||"",y=b[sortKey]||""; if(num){x=numv(x);y=numv(y);return (x-y)*sortDir;} return String(x).localeCompare(String(y),"id")*sortDir; });
+  }
+  page=1; applyArrows(); render();
+}
+function render(){
+  const total=view.length, pages=Math.max(1,Math.ceil(total/PAGE));
+  if(page>pages)page=pages;
+  const start=(page-1)*PAGE, slice=view.slice(start,start+PAGE);
+  $("#count").innerHTML = `<b>${total.toLocaleString("id")}</b> formasi ditemukan`+(total?` — menampilkan ${start+1}–${Math.min(start+PAGE,total)}`:"");
+  if(!total){ $("#body").innerHTML=`<tr><td colspan="6"><div class="empty">Tidak ada formasi yang cocok. Coba longgarkan filter.</div></td></tr>`; $("#pager").innerHTML=""; return; }
+  $("#body").innerHTML = slice.map(r=>`<tr>
+    <td><span class="tag">${esc(r.instansi)}</span></td>
+    <td>${esc(r.jabatan)}</td>
+    <td>${esc(r.kualifikasi_pendidikan)}</td>
+    <td class="num">${esc(r.jumlah_formasi)}</td>
+    <td>${esc(r.unit_kerja)}</td>
+    <td>${esc(r.lokasi)}</td>
+  </tr>`).join("");
+  renderPager(pages);
+}
+function renderPager(pages){
+  if(pages<=1){$("#pager").innerHTML="";return;}
+  let html=`<button ${page===1?"disabled":""} data-p="${page-1}">‹</button>`;
+  const win=2; const add=p=>html+=`<button class="${p===page?'active':''}" data-p="${p}">${p}</button>`;
+  const set=new Set([1,pages]); for(let p=page-win;p<=page+win;p++) if(p>=1&&p<=pages) set.add(p);
+  const arr=[...set].sort((a,b)=>a-b); let prev=0;
+  for(const p of arr){ if(p-prev>1) html+=`<span style="padding:0 4px;color:#9ca3af">…</span>`; add(p); prev=p; }
+  html+=`<button ${page===pages?"disabled":""} data-p="${page+1}">›</button>`;
+  $("#pager").innerHTML=html;
+  document.querySelectorAll("#pager button").forEach(b=>b.onclick=()=>{page=parseInt(b.dataset.p);render();window.scrollTo({top:0,behavior:"smooth"})});
+}
+
+$("#q").addEventListener("input",debounce(apply));
+document.querySelectorAll(".filters input").forEach(inp=>inp.addEventListener("input",debounce(()=>{colFilters[inp.dataset.col]=inp.value.trim().toLowerCase();apply();})));
+$("#reset").onclick=()=>{$("#q").value="";document.querySelectorAll(".filters input").forEach(i=>i.value="");for(const k in colFilters)delete colFilters[k];sortKey=null;sortDir=1;apply();};
+
+buildHead();
+fetch("./data/formasi.json").then(r=>r.json()).then(d=>{
+  DATA=d; view=d;
+  fetch("./data/meta.json").then(r=>r.json()).then(m=>{
+    const src=Object.entries(m.per_source||{}).filter(([k,v])=>v>0).map(([k,v])=>`${k.replace('.json','')}: ${v.toLocaleString("id")}`).join(" · ");
+    $("#stats").innerHTML=`<span class="chip"><b>${(m.total||d.length).toLocaleString("id")}</b> formasi</span>`+
+      (src?`<span class="chip">${src}</span>`:"")+
+      (m.updated_wib?`<span class="chip">Update: ${m.updated_wib.replace('T',' ').slice(0,16)} WIB</span>`:"");
+    $("#foot").innerHTML=`Data: Kemenkes & SSCASN BKN · situs static, pencarian 100% di browser · diperbarui ${(m.updated_wib||"").slice(0,10)}`;
+  }).catch(()=>{});
+  apply();
+}).catch(e=>{ $("#body").innerHTML=`<tr><td colspan="6"><div class="empty">Gagal memuat data: ${esc(e.message)}</div></td></tr>`; });
+</script>
+</body>
+</html>
