@@ -1,5 +1,5 @@
 {
-  "updated_wib": "2026-12-07T14:38:34+07:00",
+  "updated_wib": "2026-12-08T10:59:19+07:00",
   "total": 23441,
   "per_source": {
     "sscasn.json": 23441
@@ -16,5 +16,5 @@
     "kuota_2024",
     "lulus_skb_2024"
   ],
-  "keketatan_2024_rows": 20
+  "keketatan_2024_rows": 45
 }
