@@ -149,6 +149,7 @@ const COLS = [
   {key:"lokasi", label:"Lokasi"},
   {key:"gaji", label:"Gaji", money:true},
   {key:"tahun_data", label:"Tahun Data", num:true, title:"Tahun seleksi CPNS asal angka historis di kolom kanan. Diambil tahun terbaru yang punya formasi sepadan (2024 dulu, kalau gak ada pakai 2021)."},
+  {key:"cakupan_2024", label:"Cakupan", title:"Lokasi sama = angka historis dari lokasi/unit yang sama. Gabungan nasional = jumlah semua lokasi untuk jabatan + jurusan itu (lebih kasar). Jurusan mirip = daftar jurusan cuma sebagian sama."},
   {key:"kuota_2024", label:"Kuota (hist.)", num:true, title:"Jumlah formasi (kuota) di tahun data untuk jabatan + jurusan + lokasi ini"},
   {key:"pendaftar_2024", label:"Pendaftar SKD", num:true, title:"Jumlah peserta tahap SKD di tahun data"},
   {key:"rasio_keketatan", label:"Saingan SKD", ratio:true, title:"Pendaftar SKD ÷ kuota di tahun data. Makin besar makin ketat. Acuan per jabatan+jurusan+lokasi, bukan jaminan 2026."},
@@ -213,6 +214,7 @@ function render(){
     if(c.tag) return `<td data-label="${c.label}"><span class="tag">${v||'-'}</span></td>`;
     if(c.ratio) return `<td class="num kk" data-label="${c.label}">${v===""?'<span class="dash">—</span>':v+'×'}</td>`;
     if(c.num) return `<td class="num" data-label="${c.label}">${v===""?'<span class="dash">—</span>':v}</td>`;
+    if(c.key==="cakupan_2024") return `<td data-label="${c.label}">${v===""?'<span class="dash">—</span>':v}</td>`;
     return `<td data-label="${c.label}">${v}</td>`;
   }).join("")+`</tr>`).join("");
   renderPager(pages);
@@ -259,7 +261,7 @@ async function load(){
       (src?`<span class="chip">${src}</span>`:"")+
       (kk?`<span class="chip">⚖ <b>${kk.toLocaleString("id")}</b> ada acuan Keketatan historis</span>`:"")+
       (m.updated_wib?`<span class="chip">Update: ${m.updated_wib.replace('T',' ').slice(0,16)} WIB</span>`:"");
-    if(kk) $("#legend").innerHTML=`<b>Keketatan CPNS historis</b> (acuan, sumber PDF resmi BKN per instansi, dicocokkan per <b>jabatan + jurusan + lokasi</b>): <b>Tahun Data</b> = tahun seleksi asal angka (2024; kalau formasinya gak ada di 2024 pakai 2021) · <b>Pendaftar</b> = peserta tahap SKD · <b>Saingan SKD</b> = pendaftar ÷ kuota · <b>Lulus SKD</b> = lolos passing grade (berhak SKB) · <b>Peserta SKB</b> = ikut tahap akhir · <b>Saingan SKB</b> = peserta SKB ÷ kuota · <b>Lulus Akhir</b> = diterima. Angka historis, bukan jaminan 2026. Sel "—" = belum ada data historis untuk formasi itu (atau tahap itu belum dipublikasi instansi).`;
+    if(kk) $("#legend").innerHTML=`<b>Keketatan CPNS historis</b> (acuan, sumber PDF resmi BKN per instansi, dicocokkan per <b>jabatan + jurusan + lokasi</b>): <b>Tahun Data</b> = tahun seleksi asal angka (2024; kalau formasinya gak ada di 2024 pakai 2021) · <b>Cakupan</b> = acuan dari lokasi yang sama atau gabungan nasional · <b>Pendaftar</b> = peserta tahap SKD · <b>Saingan SKD</b> = pendaftar ÷ kuota · <b>Lulus SKD</b> = lolos passing grade (berhak SKB) · <b>Peserta SKB</b> = ikut tahap akhir · <b>Saingan SKB</b> = peserta SKB ÷ kuota · <b>Lulus Akhir</b> = diterima. Angka historis, bukan jaminan 2026. Sel "—" = belum ada data historis untuk formasi itu (atau tahap itu belum dipublikasi instansi).`;
     $("#foot").innerHTML=`Data: Kemenkes & SSCASN BKN · acuan Keketatan dari PDF SKD & integrasi CPNS 2021/2024 BKN · situs static, pencarian 100% di browser · diperbarui ${(m.updated_wib||"").slice(0,10)}`;
   }catch(e){}
   apply();
