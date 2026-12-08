@@ -95,7 +95,7 @@
 <header class="hero">
   <div class="wrap">
     <h1>Cari Formasi CASN</h1>
-    <p>Pencarian cepat formasi CPNS/CASN dari Kemenkes & SSCASN BKN. Filter per kolom, urutkan semua kolom, plus acuan <b>Keketatan CPNS 2024</b> (peserta ÷ kuota) dari PDF resmi BKN.</p>
+    <p>Pencarian cepat formasi CPNS/CASN dari Kemenkes & SSCASN BKN. Filter per kolom, urutkan semua kolom, plus acuan <b>Keketatan CPNS 2024</b> (pendaftar & lulus tahap SKD + SKB, per jabatan+jurusan+lokasi) dari PDF resmi BKN.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -148,9 +148,13 @@ const COLS = [
   {key:"unit_kerja", label:"Satuan Kerja"},
   {key:"lokasi", label:"Lokasi"},
   {key:"gaji", label:"Gaji", money:true},
-  {key:"rasio_keketatan", label:"Keketatan 2024", ratio:true, title:"Acuan CPNS 2024 (format BKN): peserta integrasi SKD+SKB ÷ kuota. Makin besar = makin ketat. Perkiraan per jabatan, bukan jaminan 2026."},
-  {key:"kuota_2024", label:"Kuota 2024", num:true, title:"Jumlah formasi (kuota) jabatan ini saat CPNS 2024"},
-  {key:"lulus_skb_2024", label:"Lulus 2024", num:true, title:"Jumlah lulus akhir SKB jabatan ini saat CPNS 2024"},
+  {key:"kuota_2024", label:"Kuota 2024", num:true, title:"Jumlah formasi (kuota) saat CPNS 2024 untuk jabatan + jurusan + lokasi ini"},
+  {key:"pendaftar_2024", label:"Pendaftar 2024", num:true, title:"Jumlah peserta tahap SKD (pendaftar yang diproses) CPNS 2024"},
+  {key:"rasio_keketatan", label:"Saingan SKD", ratio:true, title:"Pendaftar SKD ÷ kuota 2024. Makin besar makin ketat. Acuan per jabatan+jurusan+lokasi, bukan jaminan 2026."},
+  {key:"lulus_skd_2024", label:"Lulus SKD 2024", num:true, title:"Lulus passing grade SKD (berhak ikut SKB) saat CPNS 2024"},
+  {key:"peserta_skb_2024", label:"Peserta SKB 2024", num:true, title:"Jumlah peserta yang ikut tahap SKB (integrasi) saat CPNS 2024"},
+  {key:"rasio_skb_2024", label:"Saingan SKB", ratio:true, title:"Peserta SKB ÷ kuota 2024 (persaingan tahap akhir)"},
+  {key:"lulus_skb_2024", label:"Lulus Akhir 2024", num:true, title:"Jumlah lulus akhir (diterima) SKB saat CPNS 2024"},
 ];
 const PAGE = 100;
 let DATA=[], view=[], page=1, sortKey=null, sortDir=1;
@@ -254,7 +258,7 @@ async function load(){
       (src?`<span class="chip">${src}</span>`:"")+
       (kk?`<span class="chip">⚖ <b>${kk.toLocaleString("id")}</b> ada acuan Keketatan 2024</span>`:"")+
       (m.updated_wib?`<span class="chip">Update: ${m.updated_wib.replace('T',' ').slice(0,16)} WIB</span>`:"");
-    if(kk) $("#legend").innerHTML=`<b>Keketatan 2024</b> = peserta integrasi SKD+SKB ÷ kuota saat CPNS 2024 (sumber: PDF resmi BKN per instansi). Acuan/perkiraan seberapa ketat jabatan serupa di 2024, dicocokkan per instansi + jabatan — bukan jaminan kondisi 2026. Sel "—" = belum ada data 2024 untuk jabatan itu.`;
+    if(kk) $("#legend").innerHTML=`<b>Keketatan CPNS 2024</b> (acuan, sumber PDF resmi BKN per instansi, dicocokkan per <b>jabatan + jurusan + lokasi</b>): <b>Pendaftar</b> = peserta tahap SKD · <b>Saingan SKD</b> = pendaftar ÷ kuota · <b>Lulus SKD</b> = lolos passing grade (berhak SKB) · <b>Peserta SKB</b> = ikut tahap akhir · <b>Saingan SKB</b> = peserta SKB ÷ kuota · <b>Lulus Akhir</b> = diterima. Angka 2024, bukan jaminan 2026. Sel "—" = belum ada data 2024 untuk formasi itu.`;
     $("#foot").innerHTML=`Data: Kemenkes & SSCASN BKN · acuan Keketatan dari PDF integrasi CPNS 2024 BKN · situs static, pencarian 100% di browser · diperbarui ${(m.updated_wib||"").slice(0,10)}`;
   }catch(e){}
   apply();
