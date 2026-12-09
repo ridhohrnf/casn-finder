@@ -33,6 +33,23 @@
   .filters label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin:0 0 3px 2px;text-transform:uppercase;letter-spacing:.05em}
   .filters input{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:var(--card);outline:0}
   .filters input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
+  .cb{position:relative}
+  .cb-wrap{position:relative}
+  .filters .cb-wrap input{padding-right:30px}
+  .cb-clear{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#eef0f4;color:#4b5563;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .cb-clear:hover{background:#e5e7eb;color:var(--ink)}
+  .cb-clear[hidden]{display:none}
+  .cb-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.16);max-height:320px;overflow-y:auto;overscroll-behavior:contain}
+  .cb-opt{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;font-size:13px;cursor:pointer;border-bottom:1px solid #f3f4f6}
+  .cb-opt:last-child{border-bottom:0}
+  .cb-opt:hover{background:var(--brand-soft)}
+  .cb-opt[aria-selected="true"]{background:var(--brand-soft);box-shadow:inset 2px 0 0 var(--brand-2)}
+  .cb-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cb-n{flex:none;color:var(--muted);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+  .cb-more{padding:7px 10px;font-size:11.5px;color:var(--muted);text-align:center;border-top:1px solid #f3f4f6}
+  .pend-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .pend-text.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+  .pend-more{margin-top:4px;padding:0;border:0;background:none;color:var(--brand);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;text-decoration:underline;min-height:24px}
   .meta-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 2px}
   .meta-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .count{font-size:13px;color:var(--muted)}
@@ -115,6 +132,10 @@
     .filters{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
     .filters.open{display:grid}
     .filters input{font-size:16px}
+    .filters .cb-wrap input{padding-right:34px}
+    .cb-clear{width:30px;height:30px;font-size:16px}
+    .cb-list{max-height:50vh;z-index:60}
+    .cb-opt{min-height:40px;padding:9px 10px;font-size:14px}
     .meta-row{margin:8px 2px}
     .meta-actions{gap:6px}
     .btn{font-size:12px;padding:7px 10px}
@@ -171,10 +192,10 @@
     </div>
     <button class="btn filtertoggle" id="ftoggle" type="button">⚙ Filter per kolom</button>
     <div class="filters" id="filters">
-      <div><label>Instansi</label><input data-col="instansi" placeholder="mis. Kesehatan" /></div>
-      <div><label>Jabatan</label><input data-col="jabatan" placeholder="mis. dokter gigi" /></div>
-      <div><label>Pendidikan</label><input data-col="kualifikasi_pendidikan" placeholder="mis. profesi dokter gigi" /></div>
-      <div><label>Lokasi</label><input data-col="lokasi" placeholder="mis. kab. sukabumi" /></div>
+      <div class="cb"><label for="f-instansi">Instansi</label><div class="cb-wrap"><input id="f-instansi" data-col="instansi" placeholder="mis. Kesehatan" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lb-instansi" aria-autocomplete="list" aria-label="Filter instansi" /><button class="cb-clear" type="button" data-for="instansi" aria-label="Kosongkan filter instansi" hidden>&times;</button><div class="cb-list" id="lb-instansi" role="listbox" aria-label="Pilihan instansi" hidden></div></div></div>
+      <div class="cb"><label for="f-jabatan">Jabatan</label><div class="cb-wrap"><input id="f-jabatan" data-col="jabatan" placeholder="mis. dokter gigi" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lb-jabatan" aria-autocomplete="list" aria-label="Filter jabatan" /><button class="cb-clear" type="button" data-for="jabatan" aria-label="Kosongkan filter jabatan" hidden>&times;</button><div class="cb-list" id="lb-jabatan" role="listbox" aria-label="Pilihan jabatan" hidden></div></div></div>
+      <div class="cb"><label for="f-kualifikasi_pendidikan">Pendidikan</label><div class="cb-wrap"><input id="f-kualifikasi_pendidikan" data-col="kualifikasi_pendidikan" placeholder="mis. profesi dokter gigi" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lb-kualifikasi_pendidikan" aria-autocomplete="list" aria-label="Filter pendidikan" /><button class="cb-clear" type="button" data-for="kualifikasi_pendidikan" aria-label="Kosongkan filter pendidikan" hidden>&times;</button><div class="cb-list" id="lb-kualifikasi_pendidikan" role="listbox" aria-label="Pilihan pendidikan" hidden></div></div></div>
+      <div class="cb"><label for="f-lokasi">Lokasi</label><div class="cb-wrap"><input id="f-lokasi" data-col="lokasi" placeholder="mis. kab. sukabumi" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="lb-lokasi" aria-autocomplete="list" aria-label="Filter lokasi" /><button class="cb-clear" type="button" data-for="lokasi" aria-label="Kosongkan filter lokasi" hidden>&times;</button><div class="cb-list" id="lb-lokasi" role="listbox" aria-label="Pilihan lokasi" hidden></div></div></div>
     </div>
   </div>
 
@@ -255,7 +276,7 @@ function buildHead(){
     apply();
   });
   const ms=$("#msortcol");
-  ms.innerHTML=`<option value="">— urutan asli —</option>`+cols.map(c=>`<option value="${c.key}">${c.label}</option>`).join("");
+  ms.innerHTML=`<option value="">— ada data persaingan dulu —</option>`+cols.map(c=>`<option value="${c.key}">${c.label}</option>`).join("");
   ms.value = sortKey || "";
   ms.onchange=()=>{ sortKey=ms.value||null; apply(); };
   $("#msortdir").onclick=()=>{ sortDir*=-1; $("#msortdir").textContent=sortDir>0?"↑":"↓"; apply(); };
@@ -263,15 +284,17 @@ function buildHead(){
 function applyArrows(){
   document.querySelectorAll(".arrow").forEach(a=>a.textContent = a.dataset.a===sortKey ? (sortDir>0?"▲":"▼") : "");
 }
+function passesRow(r,q,skipKey){
+  if(q){ let hay=(r.jabatan+" "+r.kualifikasi_pendidikan+" "+r.unit_kerja+" "+r.lokasi+" "+r.instansi+" "+r.jenis_pengadaan).toLowerCase(); if(!hay.includes(q)) return false; }
+  for(const k in colFilters){ if(k===skipKey) continue; const f=colFilters[k]; if(f && !String(r[k]||"").toLowerCase().includes(f)) return false; }
+  return true;
+}
 function apply(){
   const q=$("#q").value.trim().toLowerCase();
-  view=DATA.filter(r=>{
-    if(q){ let hay=(r.jabatan+" "+r.kualifikasi_pendidikan+" "+r.unit_kerja+" "+r.lokasi+" "+r.instansi+" "+r.jenis_pengadaan).toLowerCase(); if(!hay.includes(q)) return false; }
-    for(const k in colFilters){ const f=colFilters[k]; if(f && !String(r[k]||"").toLowerCase().includes(f)) return false; }
-    return true;
-  });
+  const filtered=DATA.filter(r=>passesRow(r,q,null));
   if(sortKey){
     const col=COLS.find(c=>c.key===sortKey)||{};
+    view=filtered.slice();
     view.sort((a,b)=>{
       let x=a[sortKey]||"",y=b[sortKey]||"";
       if(col.money){ return (gajiNum(x)-gajiNum(y))*sortDir; }
@@ -279,6 +302,9 @@ function apply(){
       if(col.num){ return (numv(x)-numv(y))*sortDir; }
       return String(x).localeCompare(String(y),"id")*sortDir;
     });
+  }else{
+    view=filtered.filter(r=>!isBlank(r.match_2024))
+      .concat(filtered.filter(r=>isBlank(r.match_2024)));
   }
   page=1; applyArrows(); render();
 }
@@ -295,7 +321,11 @@ function cellHtml(c,r){
     const sub = uk && uk!==(r.lokasi||"") ? `<div class="sub" title="${esc(uk)}">${esc(uk)}</div>` : "";
     return `<td class="${cls}" ${lbl}>${v}${sub}</td>`;
   }
-  if(c.key==="kualifikasi_pendidikan" || c.key==="gaji"){
+  if(c.key==="kualifikasi_pendidikan"){
+    if(isBlank(raw)) return `<td class="${cls}" ${lbl}><span class="na">Tidak dicantumkan</span></td>`;
+    return `<td class="${cls}" ${lbl}><div class="pend-wrap"><div class="pend-text">${v}</div><button class="pend-more" type="button" hidden>lihat semua</button></div></td>`;
+  }
+  if(c.key==="gaji"){
     return `<td class="${cls}" ${lbl}>${isBlank(raw)?'<span class="na">Tidak dicantumkan</span>':v}</td>`;
   }
   if(c.ratio){
@@ -315,6 +345,7 @@ function render(){
   $("#count").innerHTML = `<b>${total.toLocaleString("id")}</b> formasi ditemukan`+(total?` — menampilkan ${start+1}–${Math.min(start+PAGE,total)}`:"");
   if(!total){ $("#body").innerHTML=`<tr><td class="msg" colspan="${cols.length}"><div class="empty">Tidak ada formasi yang cocok. Coba longgarkan filter.</div></td></tr>`; $("#pager").innerHTML=""; return; }
   $("#body").innerHTML = slice.map(r=>`<tr>`+cols.map(c=>cellHtml(c,r)).join("")+`</tr>`).join("");
+  setupPendClamp();
   renderPager(pages);
 }
 function renderPager(pages){
@@ -342,10 +373,175 @@ function syncDtoggle(){
   b.setAttribute("aria-pressed",showDetail?"true":"false");
 }
 
+/* ---- filter combobox: bisa diketik atau dipilih ---- */
+const CB_KEYS=["instansi","jabatan","kualifikasi_pendidikan","lokasi"];
+const CB_MAX=50;
+const cbState={};
+function cbEls(key){
+  const inp=document.querySelector(`.filters input[data-col="${key}"]`);
+  if(!inp) return null;
+  const wrap=inp.parentElement;
+  return {inp,wrap,list:document.getElementById("lb-"+key),clear:wrap.querySelector(".cb-clear")};
+}
+let PEND_PARTS=null;
+function pendParts(){
+  if(!PEND_PARTS){
+    PEND_PARTS=new Array(DATA.length);
+    for(let i=0;i<DATA.length;i++){
+      const parts=String(DATA[i].kualifikasi_pendidikan||"").split("|").map(s=>s.trim()).filter(Boolean);
+      PEND_PARTS[i]=parts.length>1?[...new Set(parts)]:parts;
+    }
+  }
+  return PEND_PARTS;
+}
+function cbValues(r,i,key){
+  if(key==="kualifikasi_pendidikan") return pendParts()[i];
+  const v=String(r[key]||"");
+  return v?[v]:[];
+}
+function cbOptions(key,text){
+  const q=$("#q").value.trim().toLowerCase(), t=String(text||"").trim().toLowerCase();
+  const counts=new Map();
+  for(let i=0;i<DATA.length;i++){
+    const r=DATA[i];
+    if(!passesRow(r,q,key)) continue;
+    const vals=cbValues(r,i,key);
+    for(let j=0;j<vals.length;j++){
+      const v=vals[j];
+      if(t && v.toLowerCase().indexOf(t)===-1) continue;
+      counts.set(v,(counts.get(v)||0)+1);
+    }
+  }
+  const out=[];
+  counts.forEach((n,v)=>out.push({v,n}));
+  out.sort((a,b)=>b.n-a.n||a.v.localeCompare(b.v,"id"));
+  return out;
+}
+function cbRender(key){
+  const els=cbEls(key); if(!els) return;
+  const st=cbState[key]||(cbState[key]={opts:[],hi:-1,open:false});
+  st.opts=cbOptions(key,els.inp.value);
+  st.hi=-1;
+  els.inp.removeAttribute("aria-activedescendant");
+  let html=st.opts.slice(0,CB_MAX).map((o,i)=>`<div class="cb-opt" id="opt-${key}-${i}" role="option" aria-selected="false" data-i="${i}"><span class="cb-t">${esc(o.v)}</span><span class="cb-n">${o.n.toLocaleString("id")}</span></div>`).join("");
+  if(!html) html=`<div class="cb-more">Tidak ada pilihan</div>`;
+  else if(st.opts.length>CB_MAX) html+=`<div class="cb-more">ketik untuk mempersempit</div>`;
+  els.list.innerHTML=html;
+}
+function cbPosition(key){
+  const els=cbEls(key); if(!els) return;
+  const list=els.list;
+  if(window.innerWidth<=640){
+    const fr=$("#filters").getBoundingClientRect(), wr=els.wrap.getBoundingClientRect();
+    list.style.left=(fr.left-wr.left)+"px";
+    list.style.width=fr.width+"px";
+    list.style.right="auto";
+  }else{
+    list.style.left=""; list.style.width=""; list.style.right="";
+  }
+}
+function cbOpen(key){
+  const els=cbEls(key); if(!els) return;
+  CB_KEYS.forEach(k=>{ if(k!==key && cbState[k] && cbState[k].open) cbClose(k); });
+  const st=cbState[key]||(cbState[key]={opts:[],hi:-1,open:false});
+  cbRender(key);
+  els.list.hidden=false;
+  st.open=true;
+  els.inp.setAttribute("aria-expanded","true");
+  cbPosition(key);
+}
+function cbClose(key){
+  const els=cbEls(key), st=cbState[key];
+  if(!els||!st) return;
+  st.open=false; st.hi=-1;
+  els.list.hidden=true; els.list.innerHTML="";
+  els.inp.setAttribute("aria-expanded","false");
+  els.inp.removeAttribute("aria-activedescendant");
+}
+function cbHighlight(key,idx){
+  const els=cbEls(key), st=cbState[key];
+  if(!els||!st) return;
+  const n=Math.min(st.opts.length,CB_MAX);
+  if(n<=0) return;
+  st.hi=((idx%n)+n)%n;
+  const opts=els.list.querySelectorAll(".cb-opt");
+  opts.forEach((el,i)=>el.setAttribute("aria-selected", i===st.hi?"true":"false"));
+  const el=opts[st.hi];
+  if(el){ els.inp.setAttribute("aria-activedescendant",el.id); el.scrollIntoView({block:"nearest"}); }
+}
+function cbPick(key,idx){
+  const els=cbEls(key), st=cbState[key];
+  if(!els||!st||!st.opts[idx]) return;
+  const v=st.opts[idx].v;
+  els.inp.value=v;
+  colFilters[key]=v.trim().toLowerCase();
+  if(els.clear) els.clear.hidden=false;
+  cbClose(key);
+  apply();
+}
+function cbClear(key){
+  const els=cbEls(key); if(!els) return;
+  els.inp.value="";
+  delete colFilters[key];
+  if(els.clear) els.clear.hidden=true;
+  cbClose(key);
+  apply();
+}
+const cbRefresh=debounce(key=>{ const st=cbState[key]; if(st&&st.open) cbRender(key); },150);
+
+/* ---- pendidikan: potong 3 baris + lihat semua (expand di tempat) ---- */
+function setupPendClamp(){
+  document.querySelectorAll("#body .pend-wrap").forEach(w=>{
+    const t=w.querySelector(".pend-text"), b=w.querySelector(".pend-more");
+    if(!t||!b||w.dataset.expanded==="1") return;
+    b.hidden = t.scrollHeight <= t.clientHeight+1;
+  });
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".pend-more");
+  if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const w=b.closest(".pend-wrap"), t=w.querySelector(".pend-text");
+  const expanded=w.dataset.expanded==="1";
+  w.dataset.expanded=expanded?"0":"1";
+  t.classList.toggle("open",!expanded);
+  b.textContent=expanded?"lihat semua":"tutup";
+  if(expanded) b.hidden = t.scrollHeight <= t.clientHeight+1;
+});
+
 $("#q").addEventListener("input",debounce(apply));
-document.querySelectorAll(".filters input").forEach(inp=>inp.addEventListener("input",debounce(()=>{colFilters[inp.dataset.col]=inp.value.trim().toLowerCase();apply();})));
-$("#reset").onclick=()=>{$("#q").value="";document.querySelectorAll(".filters input").forEach(i=>i.value="");for(const k in colFilters)delete colFilters[k];sortKey=null;sortDir=1;const ms=$("#msortcol");if(ms)ms.value="";apply();};
-$("#ftoggle").onclick=()=>{const f=$("#filters");f.classList.toggle("open");$("#ftoggle").textContent=f.classList.contains("open")?"⚙ Sembunyikan filter":"⚙ Filter per kolom";};
+$("#q").addEventListener("input",debounce(()=>{CB_KEYS.forEach(k=>{const st=cbState[k];if(st&&st.open)cbRender(k);});},150));
+document.querySelectorAll(".filters input").forEach(inp=>{
+  const key=inp.dataset.col, els=cbEls(key);
+  inp.addEventListener("input",debounce(()=>{colFilters[key]=inp.value.trim().toLowerCase();apply();}));
+  inp.addEventListener("input",()=>{ if(els&&els.clear) els.clear.hidden=!inp.value; cbRefresh(key); });
+  inp.addEventListener("focus",()=>cbOpen(key));
+  inp.addEventListener("click",()=>{ const st=cbState[key]; if(!st||!st.open) cbOpen(key); });
+  inp.addEventListener("keydown",e=>{
+    const st=cbState[key];
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault();
+      if(!st||!st.open) cbOpen(key);
+      const cur=cbState[key].hi;
+      cbHighlight(key, e.key==="ArrowDown"?cur+1:cur-1);
+      return;
+    }
+    if(e.key==="Enter"){ if(st&&st.open&&st.hi>=0){ e.preventDefault(); cbPick(key,st.hi); } return; }
+    if(e.key==="Escape"){ if(st&&st.open){ e.preventDefault(); cbClose(key); } return; }
+    if(e.key==="Tab"){ cbClose(key); }
+  });
+  if(els&&els.clear) els.clear.onclick=e=>{ e.preventDefault(); cbClear(key); inp.focus(); };
+});
+document.addEventListener("click",e=>{
+  const o=e.target.closest(".cb-opt");
+  if(o){ const list=o.closest(".cb-list"); cbPick(list.id.replace(/^lb-/,""), parseInt(o.dataset.i,10)); return; }
+  if(e.target.closest(".cb")) return;
+  CB_KEYS.forEach(cbClose);
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") CB_KEYS.forEach(cbClose); });
+window.addEventListener("resize",debounce(()=>{ CB_KEYS.forEach(cbClose); setupPendClamp(); },150));
+$("#reset").onclick=()=>{$("#q").value="";document.querySelectorAll(".filters input").forEach(i=>i.value="");CB_KEYS.forEach(k=>{cbClose(k);const els=cbEls(k);if(els&&els.clear)els.clear.hidden=true;});for(const k in colFilters)delete colFilters[k];sortKey=null;sortDir=1;const ms=$("#msortcol");if(ms)ms.value="";apply();};
+$("#ftoggle").onclick=()=>{const f=$("#filters");f.classList.toggle("open");if(!f.classList.contains("open"))CB_KEYS.forEach(cbClose);$("#ftoggle").textContent=f.classList.contains("open")?"⚙ Sembunyikan filter":"⚙ Filter per kolom";};
 $("#dtoggle").onclick=()=>{
   showDetail=!showDetail;
   try{localStorage.setItem(LS_KEY,showDetail?"1":"0");}catch(e){}
@@ -371,7 +567,7 @@ async function load(){
     $("#body").innerHTML=`<tr><td class="msg" colspan="${visibleCols().length}"><div class="empty">Gagal memuat data: ${esc(e.message)}</div></td></tr>`;
     return;
   }
-  DATA=d; view=d;
+  DATA=d; view=d; PEND_PARTS=null; pendParts();
   try{
     const m = await (await fetch("./data/meta.json")).json();
     const kk=m.keketatan_2024_rows||0;
