@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cari Formasi CASN — Kemkes & SSCASN</title>
-<meta name="description" content="Pencarian cepat formasi CPNS/CASN: filter per kolom (kualifikasi pendidikan, satuan kerja) dan sortir semua kolom." />
+<title>Cari Formasi CASN — CPNS &amp; PPPK 2026</title>
+<meta name="description" content="Cari formasi CPNS/PPPK 2026: filter per kolom, urutkan semua kolom, plus gambaran persaingan tahun sebelumnya." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,40 +19,73 @@
   body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
   a{color:var(--brand)}
   .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-  header.hero{background:linear-gradient(135deg,#4338ca,#6366f1 55%,#0ea5e9);color:#fff;padding:34px 0 22px}
-  header.hero h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
-  header.hero p{margin:6px 0 0;opacity:.92;font-size:14px;max-width:720px}
-  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .chip{background:rgba(255,255,255,.16);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px;font-weight:600;font-size:13px}
-  .chip b{font-weight:800}
-  main{padding:20px 0 60px}
-  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;margin-bottom:4px}
+  header.hero{background:linear-gradient(135deg,#4338ca,#6366f1 55%,#0ea5e9);color:#fff;padding:18px 0 14px}
+  header.hero h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+  header.hero p{margin:4px 0 0;opacity:.92;font-size:13px;max-width:720px}
+  .stats{margin-top:8px;font-size:12px;opacity:.9;font-weight:500}
+  .stats b{font-weight:800}
+  main{padding:16px 0 56px}
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 8px;margin-bottom:2px}
   .searchbar{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
   .searchbar input{border:0;outline:0;font-size:15px;width:100%;background:transparent;color:var(--ink)}
   .searchbar svg{flex:none;color:var(--muted)}
-  .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
-  .filters label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:0 0 3px 2px;text-transform:uppercase;letter-spacing:.04em}
-  .filters input{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:var(--card);outline:0}
+  .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+  .filters label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin:0 0 3px 2px;text-transform:uppercase;letter-spacing:.05em}
+  .filters input{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:var(--card);outline:0}
   .filters input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
-  .meta-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 2px}
+  .meta-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 2px}
+  .meta-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .count{font-size:13px;color:var(--muted)}
   .count b{color:var(--ink);font-weight:700}
-  .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:13px}
+  .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:13px;color:var(--ink)}
   .btn:hover{background:var(--brand-soft);border-color:var(--brand-2)}
+  .btn.on{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}
+  .howto{margin:0 2px 12px;font-size:12px;color:var(--muted)}
+  .howto summary{cursor:pointer;font-weight:600;color:#374151;display:inline-block;padding:2px 0}
+  .howto summary:hover{color:var(--brand)}
+  .howto ul{margin:8px 0 0;padding-left:18px;line-height:1.55}
+  .howto li{margin:2px 0}
+  .howto b{color:#374151}
   .tablecard{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
   .scroll{overflow-x:auto}
-  table{border-collapse:collapse;width:100%;min-width:900px}
-  thead th{position:sticky;top:0;background:#f9fafb;text-align:left;font-size:12px;font-weight:700;color:#374151;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+  table{border-collapse:collapse;width:100%;min-width:1120px}
+  thead th{position:sticky;top:0;background:#f9fafb;text-align:left;font-size:12px;font-weight:700;color:#374151;padding:11px 12px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
   thead th:hover{background:var(--brand-soft)}
   thead th .arrow{color:var(--brand-2);font-size:11px}
-  tbody td{padding:11px 14px;border-bottom:1px solid #f1f2f4;vertical-align:top}
+  @media(min-width:641px){
+    th.k-jabatan,td.k-jabatan{min-width:240px}
+    th.k-instansi,td.k-instansi{min-width:110px}
+    th.k-kualifikasi_pendidikan,td.k-kualifikasi_pendidikan{min-width:220px}
+    th.k-lokasi,td.k-lokasi{min-width:150px}
+    th.k-jumlah_formasi,td.k-jumlah_formasi{min-width:70px}
+    th.k-gaji,td.k-gaji{min-width:150px}
+    th.k-rasio_keketatan,td.k-rasio_keketatan{min-width:90px}
+    th.k-rasio_skb_2024,td.k-rasio_skb_2024{min-width:90px}
+    th.k-tahun_data,td.k-tahun_data{min-width:60px}
+    th.k-kuota_2024,td.k-kuota_2024{min-width:80px}
+    th.k-pendaftar_2024,td.k-pendaftar_2024{min-width:100px}
+    th.k-lulus_skd_2024,td.k-lulus_skd_2024{min-width:90px}
+    th.k-peserta_skb_2024,td.k-peserta_skb_2024{min-width:100px}
+    th.k-lulus_skb_2024,td.k-lulus_skb_2024{min-width:90px}
+    th.k-cakupan_2024,td.k-cakupan_2024{min-width:160px}
+  }
+  tbody td{padding:10px 12px;border-bottom:1px solid #f1f2f4;vertical-align:top}
   tbody tr:hover{background:#fafbff}
-  td.num{text-align:center;font-weight:700;color:var(--brand)}
-  td.kk{color:#b45309}
-  td.kk .dash,td.num .dash{color:#cbd5e1;font-weight:500}
-  .legend{font-size:12px;color:var(--muted);margin:4px 2px 0;line-height:1.5}
-  .legend b{color:#b45309}
-  .tag{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+  td.num{font-weight:600;white-space:nowrap}
+  td.ratio{white-space:nowrap}
+  .dash{color:#cbd5e1;font-weight:500}
+  .na{color:#9ca3af;font-size:12.5px}
+  .jab{display:block;font-weight:600}
+  .badge{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+  .b-cpns{background:#eef2ff;color:#3730a3}
+  .b-guru{background:#ecfdf5;color:#065f46}
+  .b-teknis{background:#eff6ff;color:#1e40af}
+  .sub{color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .m-sub{display:none}
+  .chip-ratio{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+  .r-low{background:#dcfce7;color:#166534}
+  .r-mid{background:#fef3c7;color:#92400e}
+  .r-high{background:#fee2e2;color:#991b1b}
   .pager{display:flex;gap:6px;align-items:center;justify-content:center;padding:16px;flex-wrap:wrap}
   .pager button{min-width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-weight:600}
   .pager button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -65,31 +98,58 @@
   footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 0}
   .filtertoggle{display:none}
   .msort{display:none}
-  @media(max-width:680px){
+  @media(max-width:900px){
+    .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:640px){
     .wrap{padding:0 14px}
     .msort{display:flex;align-items:center;gap:8px;margin:8px 2px}
     .msort span{font-size:12px;color:var(--muted);font-weight:600;flex:none}
-    .msort select{flex:1;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
-    header.hero{padding:22px 0 16px}
-    header.hero h1{font-size:21px}
-    header.hero p{font-size:13px}
+    .msort select{flex:1;min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+    header.hero{padding:12px 0 10px}
+    header.hero h1{font-size:20px}
+    header.hero p{font-size:12.5px}
+    .stats{font-size:11.5px}
     .searchbar input{font-size:16px}           /* >=16px cegah auto-zoom iOS */
     .filtertoggle{display:inline-flex;align-items:center;gap:6px;margin-top:10px}
     .filters{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
     .filters.open{display:grid}
     .filters input{font-size:16px}
-    .meta-row{margin:10px 2px}
+    .meta-row{margin:8px 2px}
+    .meta-actions{gap:6px}
+    .btn{font-size:12px;padding:7px 10px}
+    .howto{font-size:11.5px}
     /* tabel -> kartu per baris */
     .tablecard{border-radius:12px}
     .scroll{overflow-x:visible}
     table{min-width:0;width:100%;display:block}
     thead{display:none}
     tbody{display:block}
-    tbody tr{display:block;padding:10px 2px;border-bottom:10px solid #eef0f4}
+    tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:12px 14px;border-bottom:10px solid #eef0f4}
     tbody tr:hover{background:transparent}
-    tbody td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border:0;padding:5px 14px;text-align:right}
-    tbody td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.03em;text-align:left;flex:0 0 40%}
-    td.num{color:var(--brand);justify-content:space-between}
+    tbody td{display:block;min-width:0;border:0;padding:5px 0;text-align:left;overflow-wrap:anywhere}
+    tbody td::before{display:block;content:attr(data-label);font-weight:700;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+    tbody td.msg{grid-column:1/-1}
+    tbody td.msg::before{display:none}
+    tbody td.k-jabatan{grid-column:1/-1;order:1;padding-bottom:2px}
+    tbody td.k-jabatan::before{display:none}
+    tbody td.k-jabatan .jab{display:inline;font-weight:700;font-size:15px;line-height:1.35}
+    tbody td.k-jabatan .badge{margin-top:0;margin-left:6px;vertical-align:2px}
+    tbody td.k-jabatan .m-sub{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+    tbody td.k-instansi{display:none}
+    tbody td.k-lokasi{display:none}
+    tbody td.k-kualifikasi_pendidikan{grid-column:1/-1;order:2;padding-bottom:6px}
+    tbody td.k-jumlah_formasi{order:3}
+    tbody td.k-gaji{order:4}
+    tbody td.k-rasio_keketatan{order:5}
+    tbody td.k-rasio_skb_2024{order:6}
+    tbody td.k-tahun_data{order:7}
+    tbody td.k-kuota_2024{order:8}
+    tbody td.k-pendaftar_2024{order:9}
+    tbody td.k-lulus_skd_2024{order:10}
+    tbody td.k-peserta_skb_2024{order:11}
+    tbody td.k-lulus_skb_2024{order:12}
+    tbody td.k-cakupan_2024{order:13;grid-column:1/-1}
     .pager button{min-width:38px;height:38px}
     .pgjump{font-size:12px}
   }
@@ -99,7 +159,7 @@
 <header class="hero">
   <div class="wrap">
     <h1>Cari Formasi CASN</h1>
-    <p>Pencarian cepat formasi CPNS/CASN dari Kemenkes & SSCASN BKN. Filter per kolom, urutkan semua kolom, plus acuan <b>Keketatan CPNS historis (2024, sebagian 2021)</b> (pendaftar & lulus tahap SKD + SKB, per jabatan+jurusan+lokasi) dari PDF resmi BKN.</p>
+    <p>Formasi CPNS &amp; PPPK 2026, lengkap dengan gambaran persaingan tahun sebelumnya.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -112,10 +172,8 @@
     <button class="btn filtertoggle" id="ftoggle" type="button">⚙ Filter per kolom</button>
     <div class="filters" id="filters">
       <div><label>Instansi</label><input data-col="instansi" placeholder="mis. Kesehatan" /></div>
-      <div><label>Jenis</label><input data-col="jenis_pengadaan" placeholder="CPNS / PPPK" /></div>
       <div><label>Jabatan</label><input data-col="jabatan" placeholder="mis. dokter gigi" /></div>
-      <div><label>Kualifikasi Pendidikan</label><input data-col="kualifikasi_pendidikan" placeholder="mis. profesi dokter gigi" /></div>
-      <div><label>Satuan Kerja</label><input data-col="unit_kerja" placeholder="mis. puskesmas" /></div>
+      <div><label>Pendidikan</label><input data-col="kualifikasi_pendidikan" placeholder="mis. profesi dokter gigi" /></div>
       <div><label>Lokasi</label><input data-col="lokasi" placeholder="mis. kab. sukabumi" /></div>
     </div>
   </div>
@@ -124,9 +182,22 @@
 
   <div class="meta-row">
     <div class="count" id="count">Memuat…</div>
-    <button class="btn" id="reset">Reset filter</button>
+    <div class="meta-actions">
+      <button class="btn" id="dtoggle" type="button" aria-pressed="false">Detail persaingan</button>
+      <button class="btn" id="reset" type="button">Reset filter</button>
+    </div>
   </div>
-  <div class="legend" id="legend"></div>
+
+  <details class="howto">
+    <summary>Cara baca angka persaingan</summary>
+    <ul>
+      <li><b>Saingan SKD</b> = pendaftar ÷ kuota tahun data. Makin besar makin ketat.</li>
+      <li><b>Saingan SKB</b> = peserta SKB ÷ kuota (persaingan tahap akhir).</li>
+      <li><b>Tahun</b> = tahun seleksi asal angka (2024; kalau gak ada pakai 2021).</li>
+      <li><b>Gabungan nasional</b> = angka semua lokasi digabung, lebih kasar dari "Lokasi sama".</li>
+      <li>Angka historis, bukan jaminan 2026.</li>
+    </ul>
+  </details>
 
   <div class="tablecard">
     <div class="scroll">
@@ -134,7 +205,7 @@
         <thead>
           <tr id="head"></tr>
         </thead>
-        <tbody id="body"><tr><td colspan="11"><div class="loading">Memuat data formasi…</div></td></tr></tbody>
+        <tbody id="body"><tr><td class="msg" colspan="9"><div class="loading">Memuat data formasi…</div></td></tr></tbody>
       </table>
     </div>
     <div class="pager" id="pager"></div>
@@ -144,26 +215,26 @@
 
 <script>
 const COLS = [
-  {key:"instansi", label:"Instansi", tag:true},
-  {key:"jenis_pengadaan", label:"Jenis"},
   {key:"jabatan", label:"Jabatan"},
-  {key:"kualifikasi_pendidikan", label:"Kualifikasi Pendidikan"},
-  {key:"jumlah_formasi", label:"Jumlah", num:true},
-  {key:"unit_kerja", label:"Satuan Kerja"},
+  {key:"instansi", label:"Instansi"},
+  {key:"kualifikasi_pendidikan", label:"Pendidikan"},
   {key:"lokasi", label:"Lokasi"},
+  {key:"jumlah_formasi", label:"Formasi", num:true},
   {key:"gaji", label:"Gaji", money:true},
-  {key:"tahun_data", label:"Tahun Data", num:true, title:"Tahun seleksi CPNS asal angka historis di kolom kanan. Diambil tahun terbaru yang punya formasi sepadan (2024 dulu, kalau gak ada pakai 2021)."},
-  {key:"cakupan_2024", label:"Cakupan", title:"Lokasi sama = angka historis dari lokasi/unit yang sama. Gabungan nasional = jumlah semua lokasi untuk jabatan + jurusan itu (lebih kasar). Jurusan mirip = daftar jurusan cuma sebagian sama."},
-  {key:"kuota_2024", label:"Kuota (hist.)", num:true, title:"Jumlah formasi (kuota) di tahun data untuk jabatan + jurusan + lokasi ini"},
-  {key:"pendaftar_2024", label:"Pendaftar SKD", num:true, title:"Jumlah peserta tahap SKD di tahun data"},
   {key:"rasio_keketatan", label:"Saingan SKD", ratio:true, title:"Pendaftar SKD ÷ kuota di tahun data. Makin besar makin ketat. Acuan per jabatan+jurusan+lokasi, bukan jaminan 2026."},
-  {key:"lulus_skd_2024", label:"Lulus SKD", num:true, title:"Lulus passing grade SKD (berhak ikut SKB) di tahun data"},
-  {key:"peserta_skb_2024", label:"Peserta SKB", num:true, title:"Jumlah peserta yang ikut tahap SKB (integrasi) di tahun data"},
   {key:"rasio_skb_2024", label:"Saingan SKB", ratio:true, title:"Peserta SKB ÷ kuota di tahun data (persaingan tahap akhir)"},
-  {key:"lulus_skb_2024", label:"Lulus Akhir", num:true, title:"Jumlah lulus akhir (diterima) SKB di tahun data"},
+  {key:"tahun_data", label:"Tahun", num:true, title:"Tahun seleksi asal angka historis. Diambil tahun terbaru yang punya formasi sepadan (2024 dulu, kalau gak ada pakai 2021)."},
+  {key:"kuota_2024", label:"Kuota", num:true, detail:true, title:"Jumlah formasi (kuota) di tahun data untuk jabatan + jurusan + lokasi ini"},
+  {key:"pendaftar_2024", label:"Pendaftar SKD", num:true, detail:true, title:"Jumlah peserta tahap SKD di tahun data"},
+  {key:"lulus_skd_2024", label:"Lulus SKD", num:true, detail:true, title:"Lulus passing grade SKD (berhak ikut SKB) di tahun data"},
+  {key:"peserta_skb_2024", label:"Peserta SKB", num:true, detail:true, title:"Jumlah peserta yang ikut tahap SKB (integrasi) di tahun data"},
+  {key:"lulus_skb_2024", label:"Lulus Akhir", num:true, detail:true, title:"Jumlah lulus akhir (diterima) SKB di tahun data"},
+  {key:"cakupan_2024", label:"Cakupan", detail:true, title:"Lokasi sama = angka historis dari lokasi/unit yang sama. Gabungan nasional = jumlah semua lokasi untuk jabatan + jurusan itu (lebih kasar). Jurusan mirip = daftar jurusan cuma sebagian sama."},
 ];
 const PAGE = 20;
-let DATA=[], view=[], page=1, sortKey=null, sortDir=1;
+const LS_KEY = "casn_detail_cols";
+let DATA=[], view=[], page=1, sortKey=null, sortDir=1, showDetail=false;
+try{ showDetail = localStorage.getItem(LS_KEY)==="1"; }catch(e){}
 const colFilters={};
 
 const $=s=>document.querySelector(s);
@@ -172,16 +243,20 @@ const debounce=(fn,ms=180)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout((
 const numv=v=>{const n=parseInt(String(v).replace(/[^\d]/g,""),10);return isNaN(n)?0:n};
 const floatv=v=>{if(v===""||v==null)return -1;const n=parseFloat(v);return isNaN(n)?-1:n};
 const gajiNum=s=>{const m=String(s).match(/\d[\d.]*/g);return m?Math.max(...m.map(x=>parseInt(x.replace(/\./g,""),10)||0)):-1;};
+const isBlank=v=>v===""||v==null;
+const visibleCols=()=>COLS.filter(c=>showDetail||!c.detail);
 
 function buildHead(){
-  $("#head").innerHTML = COLS.map(c=>`<th data-k="${c.key}"${c.title?` title="${c.title}"`:""}>${c.label} <span class="arrow" data-a="${c.key}"></span></th>`).join("");
+  const cols=visibleCols();
+  $("#head").innerHTML = cols.map(c=>`<th class="k-${c.key}" data-k="${c.key}"${c.title?` title="${c.title}"`:""}>${c.label} <span class="arrow" data-a="${c.key}"></span></th>`).join("");
   document.querySelectorAll("thead th").forEach(th=>th.onclick=()=>{
     const k=th.dataset.k;
     if(sortKey===k) sortDir*=-1; else {sortKey=k;sortDir=1;}
     apply();
   });
   const ms=$("#msortcol");
-  ms.innerHTML=`<option value="">— urutan asli —</option>`+COLS.map(c=>`<option value="${c.key}">${c.label}</option>`).join("");
+  ms.innerHTML=`<option value="">— urutan asli —</option>`+cols.map(c=>`<option value="${c.key}">${c.label}</option>`).join("");
+  ms.value = sortKey || "";
   ms.onchange=()=>{ sortKey=ms.value||null; apply(); };
   $("#msortdir").onclick=()=>{ sortDir*=-1; $("#msortdir").textContent=sortDir>0?"↑":"↓"; apply(); };
 }
@@ -191,7 +266,7 @@ function applyArrows(){
 function apply(){
   const q=$("#q").value.trim().toLowerCase();
   view=DATA.filter(r=>{
-    if(q){ let hay=(r.jabatan+" "+r.kualifikasi_pendidikan+" "+r.unit_kerja+" "+r.lokasi+" "+r.instansi).toLowerCase(); if(!hay.includes(q)) return false; }
+    if(q){ let hay=(r.jabatan+" "+r.kualifikasi_pendidikan+" "+r.unit_kerja+" "+r.lokasi+" "+r.instansi+" "+r.jenis_pengadaan).toLowerCase(); if(!hay.includes(q)) return false; }
     for(const k in colFilters){ const f=colFilters[k]; if(f && !String(r[k]||"").toLowerCase().includes(f)) return false; }
     return true;
   });
@@ -207,20 +282,39 @@ function apply(){
   }
   page=1; applyArrows(); render();
 }
+function cellHtml(c,r){
+  const raw=r[c.key], v=esc(raw), lbl=`data-label="${c.label}"`, cls=`k-${c.key}`;
+  if(c.key==="jabatan"){
+    const jenis=r.jenis_pengadaan||"";
+    const bc = jenis.indexOf("CPNS")===0 ? "b-cpns" : (jenis.indexOf("Guru")>-1 ? "b-guru" : "b-teknis");
+    const sub=[r.instansi,r.lokasi].filter(Boolean).join(" · ");
+    return `<td class="${cls}" ${lbl}><span class="jab">${v}</span>${jenis?`<span class="badge ${bc}">${esc(jenis)}</span>`:""}<div class="m-sub">${esc(sub)}</div></td>`;
+  }
+  if(c.key==="lokasi"){
+    const uk=r.unit_kerja||"";
+    const sub = uk && uk!==(r.lokasi||"") ? `<div class="sub" title="${esc(uk)}">${esc(uk)}</div>` : "";
+    return `<td class="${cls}" ${lbl}>${v}${sub}</td>`;
+  }
+  if(c.key==="kualifikasi_pendidikan" || c.key==="gaji"){
+    return `<td class="${cls}" ${lbl}>${isBlank(raw)?'<span class="na">Tidak dicantumkan</span>':v}</td>`;
+  }
+  if(c.ratio){
+    if(isBlank(raw)) return `<td class="${cls} ratio" ${lbl}><span class="dash">—</span></td>`;
+    const n=parseFloat(raw);
+    const rc = n<10 ? "r-low" : (n<=50 ? "r-mid" : "r-high");
+    return `<td class="${cls} ratio" ${lbl}><span class="chip-ratio ${rc}">${v}×</span></td>`;
+  }
+  if(c.num) return `<td class="${cls} num" ${lbl}>${isBlank(raw)?'<span class="dash">—</span>':v}</td>`;
+  return `<td class="${cls}" ${lbl}>${isBlank(raw)?'<span class="dash">—</span>':v}</td>`;
+}
 function render(){
   const total=view.length, pages=Math.max(1,Math.ceil(total/PAGE));
   if(page>pages)page=pages;
   const start=(page-1)*PAGE, slice=view.slice(start,start+PAGE);
+  const cols=visibleCols();
   $("#count").innerHTML = `<b>${total.toLocaleString("id")}</b> formasi ditemukan`+(total?` — menampilkan ${start+1}–${Math.min(start+PAGE,total)}`:"");
-  if(!total){ $("#body").innerHTML=`<tr><td colspan="${COLS.length}"><div class="empty">Tidak ada formasi yang cocok. Coba longgarkan filter.</div></td></tr>`; $("#pager").innerHTML=""; return; }
-  $("#body").innerHTML = slice.map(r=>`<tr>`+COLS.map(c=>{
-    const v=esc(r[c.key]);
-    if(c.tag) return `<td data-label="${c.label}"><span class="tag">${v||'-'}</span></td>`;
-    if(c.ratio) return `<td class="num kk" data-label="${c.label}">${v===""?'<span class="dash">—</span>':v+'×'}</td>`;
-    if(c.num) return `<td class="num" data-label="${c.label}">${v===""?'<span class="dash">—</span>':v}</td>`;
-    if(c.key==="cakupan_2024") return `<td data-label="${c.label}">${v===""?'<span class="dash">—</span>':v}</td>`;
-    return `<td data-label="${c.label}">${v}</td>`;
-  }).join("")+`</tr>`).join("");
+  if(!total){ $("#body").innerHTML=`<tr><td class="msg" colspan="${cols.length}"><div class="empty">Tidak ada formasi yang cocok. Coba longgarkan filter.</div></td></tr>`; $("#pager").innerHTML=""; return; }
+  $("#body").innerHTML = slice.map(r=>`<tr>`+cols.map(c=>cellHtml(c,r)).join("")+`</tr>`).join("");
   renderPager(pages);
 }
 function renderPager(pages){
@@ -242,12 +336,25 @@ function goPage(p){
   p=Math.min(pages,Math.max(1,parseInt(p,10)||1));
   page=p; render(); window.scrollTo({top:0,behavior:"smooth"});
 }
+function syncDtoggle(){
+  const b=$("#dtoggle");
+  b.classList.toggle("on",showDetail);
+  b.setAttribute("aria-pressed",showDetail?"true":"false");
+}
 
 $("#q").addEventListener("input",debounce(apply));
 document.querySelectorAll(".filters input").forEach(inp=>inp.addEventListener("input",debounce(()=>{colFilters[inp.dataset.col]=inp.value.trim().toLowerCase();apply();})));
 $("#reset").onclick=()=>{$("#q").value="";document.querySelectorAll(".filters input").forEach(i=>i.value="");for(const k in colFilters)delete colFilters[k];sortKey=null;sortDir=1;const ms=$("#msortcol");if(ms)ms.value="";apply();};
 $("#ftoggle").onclick=()=>{const f=$("#filters");f.classList.toggle("open");$("#ftoggle").textContent=f.classList.contains("open")?"⚙ Sembunyikan filter":"⚙ Filter per kolom";};
+$("#dtoggle").onclick=()=>{
+  showDetail=!showDetail;
+  try{localStorage.setItem(LS_KEY,showDetail?"1":"0");}catch(e){}
+  const cur=COLS.find(c=>c.key===sortKey);
+  if(!showDetail && cur && cur.detail) sortKey=null;
+  syncDtoggle(); buildHead(); apply();
+};
 
+syncDtoggle();
 buildHead();
 async function load(){
   let d;
@@ -261,20 +368,21 @@ async function load(){
       d = await (await fetch("./data/formasi.json")).json();
     }
   }catch(e){
-    $("#body").innerHTML=`<tr><td colspan="${COLS.length}"><div class="empty">Gagal memuat data: ${esc(e.message)}</div></td></tr>`;
+    $("#body").innerHTML=`<tr><td class="msg" colspan="${visibleCols().length}"><div class="empty">Gagal memuat data: ${esc(e.message)}</div></td></tr>`;
     return;
   }
   DATA=d; view=d;
   try{
     const m = await (await fetch("./data/meta.json")).json();
-    const src=Object.entries(m.per_source||{}).filter(([k,v])=>v>0).map(([k,v])=>`${k.replace('.json','')}: ${v.toLocaleString("id")}`).join(" · ");
     const kk=m.keketatan_2024_rows||0;
-    $("#stats").innerHTML=`<span class="chip"><b>${(m.total||d.length).toLocaleString("id")}</b> formasi</span>`+
-      (src?`<span class="chip">${src}</span>`:"")+
-      (kk?`<span class="chip">⚖ <b>${kk.toLocaleString("id")}</b> ada acuan Keketatan historis</span>`:"")+
-      (m.updated_wib?`<span class="chip">Update: ${m.updated_wib.replace('T',' ').slice(0,16)} WIB</span>`:"");
-    if(kk) $("#legend").innerHTML=`<b>Keketatan CPNS historis</b> (acuan, sumber PDF resmi BKN per instansi, dicocokkan per <b>jabatan + jurusan + lokasi</b>): <b>Tahun Data</b> = tahun seleksi asal angka (2024; kalau formasinya gak ada di 2024 pakai 2021) · <b>Cakupan</b> = acuan dari lokasi yang sama atau gabungan nasional · <b>Pendaftar</b> = peserta tahap SKD · <b>Saingan SKD</b> = pendaftar ÷ kuota · <b>Lulus SKD</b> = lolos passing grade (berhak SKB) · <b>Peserta SKB</b> = ikut tahap akhir · <b>Saingan SKB</b> = peserta SKB ÷ kuota · <b>Lulus Akhir</b> = diterima. Angka historis, bukan jaminan 2026. Sel "—" = belum ada data historis untuk formasi itu (atau tahap itu belum dipublikasi instansi).`;
-    $("#foot").innerHTML=`Data: Kemenkes & SSCASN BKN · acuan Keketatan dari PDF SKD & integrasi CPNS 2021/2024 BKN · situs static, pencarian 100% di browser · diperbarui ${(m.updated_wib||"").slice(0,10)}`;
+    const dt=(m.updated_wib||"").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    const MON=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    const upd = dt ? `${+dt[3]} ${MON[+dt[2]-1]} ${dt[1]}` : "";
+    const bits=[`<b>${(m.total||d.length).toLocaleString("id")}</b> formasi`];
+    if(kk) bits.push(`<b>${kk.toLocaleString("id")}</b> ada data persaingan`);
+    if(upd) bits.push(`update ${upd}`);
+    $("#stats").innerHTML=bits.join(" · ");
+    $("#foot").innerHTML=`Data: Kemenkes & SSCASN BKN · acuan keketatan dari PDF SKD & integrasi CPNS 2021/2024 BKN · situs static, pencarian 100% di browser · diperbarui ${(m.updated_wib||"").slice(0,10)}`;
   }catch(e){}
   apply();
 }
