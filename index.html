@@ -174,6 +174,40 @@
     .pager button{min-width:38px;height:38px}
     .pgjump{font-size:12px}
   }
+  /* ---- kartu BPK 2024 (statis, langsung tampil) ---- */
+  .bpk-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#fff;color:var(--brand);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 1px 2px rgba(16,24,40,.12)}
+  .bpk-link:hover{background:#eef2ff}
+  .bpk-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;margin:0 0 14px}
+  .bpk-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+  .bpk-card h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .bpk-card .bpk-sub{margin:3px 0 0;color:var(--muted);font-size:12px;max-width:780px}
+  .bpk-total{font-size:12px;color:var(--muted);background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:6px 10px;white-space:nowrap}
+  .bpk-total b{color:var(--ink)}
+  .bpk-scroll{overflow-x:auto;margin-top:10px}
+  .bpk-table{width:100%;border-collapse:collapse;min-width:600px}
+  .bpk-table th{position:static;background:#f9fafb;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#374151;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .bpk-table td{padding:8px;border-bottom:1px solid #f1f2f4;font-size:12.5px;vertical-align:top}
+  .bpk-table td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .bpk-table tbody tr:last-child td{border-bottom:0}
+  .bpk-table .bpk-jalur{font-weight:600}
+  .bpk-table .bpk-src a{font-weight:600;text-decoration:none;white-space:nowrap}
+  .bpk-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .bpk-note b{color:#374151}
+  @media(max-width:760px){
+    .bpk-card{padding:12px}
+    .bpk-scroll{overflow:visible}
+    .bpk-table{min-width:0;display:block}
+    .bpk-table thead{display:none}
+    .bpk-table tbody{display:block}
+    .bpk-table tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid #f1f2f4}
+    .bpk-table tr:last-child{border-bottom:0}
+    .bpk-table td{display:block;border:0;padding:3px 0;text-align:left}
+    .bpk-table td::before{display:block;content:attr(data-label);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:1px}
+    .bpk-table td.bpk-jalur{grid-column:1/-1;font-size:13.5px}
+    .bpk-table td.bpk-jalur::before{display:none}
+    .bpk-table td.bpk-src{grid-column:1/-1}
+    .bpk-table td.num{text-align:left}
+  }
 </style>
 </head>
 <body>
@@ -182,9 +216,74 @@
     <h1>Cari Formasi CASN</h1>
     <p>Formasi CPNS &amp; PPPK 2026, lengkap dengan gambaran persaingan tahun sebelumnya.</p>
     <div class="stats" id="stats"></div>
+    <a class="bpk-link" href="#bpk-2024">BPK 2024 — SKD S-1 Teknik Komputer ↓</a>
   </div>
 </header>
 <main class="wrap">
+  <section class="bpk-card" id="bpk-2024" aria-labelledby="bpk-title">
+    <div class="bpk-head">
+      <div>
+        <h2 id="bpk-title">BPK 2024 — Pemeriksa Ahli Pertama, S-1 Teknik Komputer</h2>
+        <p class="bpk-sub">Rekap resmi Lampiran II Hasil SKD CPNS BPK TA 2024. Angka <b>P/L</b> = peserta yang memenuhi ambang batas dan lanjut SKB; bukan semua yang lolos passing grade.</p>
+      </div>
+      <div class="bpk-total">Total: <b>7</b> kuota · <b>99</b> peserta SKD · <b>17</b> lanjut SKB</div>
+    </div>
+    <div class="bpk-scroll">
+      <table class="bpk-table">
+        <thead>
+          <tr><th>Jalur / lokasi</th><th>Kuota</th><th>Peserta SKD</th><th>Lanjut SKB (P/L)</th><th>SKD min P/L</th><th>SKD max P/L</th><th>Sumber</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bpk-jalur" data-label="Jalur / lokasi">Jawa — Umum</td>
+            <td class="num" data-label="Kuota">2</td>
+            <td class="num" data-label="Peserta SKD">67</td>
+            <td class="num" data-label="Lanjut SKB (P/L)">6</td>
+            <td class="num" data-label="SKD min P/L">416</td>
+            <td class="num" data-label="SKD max P/L">438</td>
+            <td class="bpk-src" data-label="Sumber"><a href="https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2024/11/12-S.Peng-Lampiran-2_Rekapitulasi-Hasil-SKD-CPNS-BPK-dari-BKN.pdf#page=400" target="_blank" rel="noopener">PDF hal. 400</a></td>
+          </tr>
+          <tr>
+            <td class="bpk-jalur" data-label="Jalur / lokasi">Sumatera — Umum</td>
+            <td class="num" data-label="Kuota">1</td>
+            <td class="num" data-label="Peserta SKD">16</td>
+            <td class="num" data-label="Lanjut SKB (P/L)">3</td>
+            <td class="num" data-label="SKD min P/L">378</td>
+            <td class="num" data-label="SKD max P/L">437</td>
+            <td class="bpk-src" data-label="Sumber"><a href="https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2024/11/12-S.Peng-Lampiran-2_Rekapitulasi-Hasil-SKD-CPNS-BPK-dari-BKN.pdf#page=589" target="_blank" rel="noopener">PDF hal. 589</a></td>
+          </tr>
+          <tr>
+            <td class="bpk-jalur" data-label="Jalur / lokasi">Sulawesi, Maluku, Papua, Bali, NTB, NTT — Umum</td>
+            <td class="num" data-label="Kuota">2</td>
+            <td class="num" data-label="Peserta SKD">5</td>
+            <td class="num" data-label="Lanjut SKB (P/L)">4</td>
+            <td class="num" data-label="SKD min P/L">379</td>
+            <td class="num" data-label="SKD max P/L">442</td>
+            <td class="bpk-src" data-label="Sumber"><a href="https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2024/11/12-S.Peng-Lampiran-2_Rekapitulasi-Hasil-SKD-CPNS-BPK-dari-BKN.pdf#page=650" target="_blank" rel="noopener">PDF hal. 650</a></td>
+          </tr>
+          <tr>
+            <td class="bpk-jalur" data-label="Jalur / lokasi">Jawa — Lulusan Terbaik</td>
+            <td class="num" data-label="Kuota">1</td>
+            <td class="num" data-label="Peserta SKD">10</td>
+            <td class="num" data-label="Lanjut SKB (P/L)">3</td>
+            <td class="num" data-label="SKD min P/L">426</td>
+            <td class="num" data-label="SKD max P/L">444</td>
+            <td class="bpk-src" data-label="Sumber"><a href="https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2024/11/12-S.Peng-Lampiran-2_Rekapitulasi-Hasil-SKD-CPNS-BPK-dari-BKN.pdf#page=535" target="_blank" rel="noopener">PDF hal. 535</a></td>
+          </tr>
+          <tr>
+            <td class="bpk-jalur" data-label="Jalur / lokasi">Jawa — Disabilitas</td>
+            <td class="num" data-label="Kuota">1</td>
+            <td class="num" data-label="Peserta SKD">1</td>
+            <td class="num" data-label="Lanjut SKB (P/L)">1</td>
+            <td class="num" data-label="SKD min P/L">438</td>
+            <td class="num" data-label="SKD max P/L">438</td>
+            <td class="bpk-src" data-label="Sumber"><a href="https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2024/11/12-S.Peng-Lampiran-2_Rekapitulasi-Hasil-SKD-CPNS-BPK-dari-BKN.pdf#page=506" target="_blank" rel="noopener">PDF hal. 506</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bpk-note"><b>Cara baca:</b> Kuota = jumlah formasi; Peserta SKD = jumlah peserta SKD (termasuk yang tidak hadir); Lanjut SKB = peserta berkode P/L; SKD min/max = nilai total SKD terendah–tertinggi peserta P/L. Bukan nilai passing grade dan bukan nilai akhir. Sumber: <a href="https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2024/11/12-S.Peng-Lampiran-2_Rekapitulasi-Hasil-SKD-CPNS-BPK-dari-BKN.pdf" target="_blank" rel="noopener">Lampiran II Rekapitulasi Hasil SKD CPNS BPK TA 2024</a>.</p>
+  </section>
   <div class="toolbar">
     <div class="searchbar">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
